@@ -10,6 +10,7 @@ import {
   weekMap,
   modules,
   plans,
+  otdel,
 } from "./data.js";
 import { TELEGRAM_URL, INSTAGRAM_URL, INSTAGRAM_DM_URL, INSTAGRAM_HANDLE } from "./links.js";
 import { PromoBar, PlansPromo, Popup, LessonCard, isPromoActive } from "./Promo.jsx";
@@ -674,21 +675,54 @@ function Plans() {
             <p>{p.text}</p>
             {p.from && <div className="plan-from">{p.from}</div>}
             <ul className="plan-list">
-              {p.items.map(([t, bold]) => (
-                <li key={t}>
-                  <span className="check">✓</span>
-                  {bold ? <b>{t}</b> : t}
-                </li>
-              ))}
+              {p.items.map(([t, bold, href]) => {
+                const text = bold ? <b>{t}</b> : t;
+                return (
+                  <li key={t}>
+                    <span className="check">✓</span>
+                    {href ? (
+                      <a className="plan-link" href={href}>
+                        {text}
+                      </a>
+                    ) : (
+                      text
+                    )}
+                  </li>
+                );
+              })}
             </ul>
             {p.limitNote && <p className="plan-limit">{p.limitNote}</p>}
           </Reveal>
         ))}
       </div>
+      <Otdel />
       <Reveal className="need">
         <b>Понадобится:</b> компьютер или телефон.
       </Reveal>
     </section>
+  );
+}
+
+/* Бонус «Спецотдел» под карточками тарифов */
+function Otdel() {
+  return (
+    <Reveal className="otdel" id="otdel">
+      <span className="free-badge">{otdel.badge}</span>
+      <h3>
+        {otdel.title} — <span>{otdel.titleAccent}</span>
+      </h3>
+      <p className="otdel-lead">{otdel.lead}</p>
+      <ol className="otdel-list">
+        {otdel.agents.map(([name, text], i) => (
+          <li key={name}>
+            <span className="otdel-num">{String(i + 1).padStart(2, "0")}</span>
+            <b>{name}</b>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="otdel-note">{otdel.note}</p>
+    </Reveal>
   );
 }
 
