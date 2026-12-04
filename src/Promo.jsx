@@ -11,8 +11,10 @@ export const ENROLL_LABEL = "7 декабря";
 const LESSON_END = new Date("2026-12-04T23:59:59+03:00").getTime();
 const ENROLL_END = new Date("2026-12-07T23:59:59+03:00").getTime();
 
-// Старая скидка 10% до 25 ноября: уже закончилась, цены со скидкой не показываются.
-const SALE_END = new Date("2026-11-25T23:59:59+03:00").getTime();
+// Скидка 40% на «Практик» после урока: 24 часа, до 5 декабря 20:00 по Москве.
+// Цены со скидкой — поля sale и saleRub в data.js. В 20:00 цены сами вернутся.
+const SALE_END = new Date("2026-12-05T20:00:00+03:00").getTime();
+export const SALE_LABEL = "5 декабря, 20:00 по Москве";
 export const isPromoActive = () => Date.now() < SALE_END;
 
 const isLessonAhead = () => Date.now() < LESSON_END;
@@ -52,6 +54,14 @@ export function Countdown({ to = ENROLL_END, label = `До закрытия на
 /* Тонкая полоса над шапкой */
 export function PromoBar() {
   if (!isEnrollOpen()) return null;
+  if (isPromoActive()) {
+    return (
+      <a className="promo-bar" href="#plans">
+        <b>−40% на «Практик»</b>
+        <span>до {SALE_LABEL}</span>
+      </a>
+    );
+  }
   if (isLessonAhead()) {
     return (
       <a className="promo-bar" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">
@@ -70,6 +80,17 @@ export function PromoBar() {
 /* Баннер над тарифами */
 export function PlansPromo() {
   if (!isEnrollOpen()) return null;
+  if (isPromoActive()) {
+    return (
+      <div className="plans-promo">
+        <div>
+          <h3>Скидка 40% на «Практик» — только 24 часа</h3>
+          <p>«Практик» за $300 вместо $500. До {SALE_LABEL}, потом цена вернётся.</p>
+        </div>
+        <Countdown to={SALE_END} label={`До конца скидки, ${SALE_LABEL}`} />
+      </div>
+    );
+  }
   return (
     <div className="plans-promo">
       <div>

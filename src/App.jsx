@@ -669,7 +669,7 @@ function Plans() {
             {p.best && <span className="badge">Рекомендую</span>}
             {p.limit && <span className="badge badge-limit">{p.limit}</span>}
             <h3>{p.name}</h3>
-            {promo && <div className="price-old">{p.price}</div>}
+            {promo && p.sale !== p.price && <div className="price-old">{p.price}</div>}
             <div className="price">{promo ? p.sale : p.price}</div>
             <div className="price-rub">{promo ? p.saleRub : p.rub}</div>
             <p>{p.text}</p>
